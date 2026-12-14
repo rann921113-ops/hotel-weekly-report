@@ -383,6 +383,11 @@
       <div class="ota-note" id="otaNote"></div>
     </div>
   </div>
+
+  <div class="section-block">
+    <div class="section-title"><span>💬</span> 브랜드 언급 & 고객 리뷰 클리핑 <span style="font-size:11px;font-weight:400;color:var(--gray-500);margin-left:6px;">NEW · Social Listening</span></div>
+    <div class="section-body" id="socialSection"></div>
+  </div>
 </main>
 
 <footer class="footer">호텔 마케팅 주간 인텔리전스 · 매주 월요일 09:30 자동 발행 · 인천·영종도 주요 호텔 대상</footer>
@@ -7075,6 +7080,69 @@ const WEEKS_DATA = [
   }
 ];
 
+const SOCIAL_CLIPPING_BY_WEEK = {
+  24: {
+    period: "2026.12.07~2026.12.13",
+    keywords: [
+      "이비스 스타일 앰배서더 인천 에어포트", "이비스 스타일 인천공항", "ibis Styles Ambassador Incheon Airport",
+      "라퀴진", "La Cuisine", "인천공항 호텔", "영종도 호텔", "인천공항 숙소",
+      "영종도 맛집", "인천공항 맛집", "영종도 호텔 뷔페", "공항 셔틀", "새벽 비행기 숙소"
+    ],
+    items: [
+      {
+        platform: "네이버 블로그",
+        status: "기간 내 게시일 확인 불가",
+        title: "기간 내 신규 발행 게시물의 게시일을 검증할 수 있는 공개 검색 결과를 확인하지 못함",
+        detail: "호텔명·라퀴진·영종도 호텔 뷔페 등 직접 및 연관 키워드로 검색. 검색 결과에 노출된 콘텐츠의 게시일이 수집 기간과 일치하는지 확인되지 않아 주간 신규 건수에서 제외.",
+        url: ""
+      },
+      {
+        platform: "네이버 카페",
+        status: "기간 내 게시일 확인 불가",
+        title: "기간 내 신규 발행 게시글 확인 자료 없음",
+        detail: "공개 검색으로 확인 가능한 게시글만 대상으로 하며, 비공개·가입 전용 게시판은 수집 범위에서 제외.",
+        url: ""
+      },
+      {
+        platform: "Google 리뷰",
+        status: "기간 내 신규 리뷰 검증 불가",
+        title: "Google 리뷰의 개별 작성일 및 전체 신규 리뷰 수 확인 자료 없음",
+        detail: "Google Places API는 반환 리뷰 수와 데이터 범위에 제한이 있어, 주간 신규 리뷰 전체를 집계한 것으로 표시하지 않음.",
+        url: ""
+      },
+      {
+        platform: "Tripadvisor",
+        status: "기간 내 신규 리뷰 검증 불가",
+        title: "기간 내 신규 리뷰의 작성일을 검증할 수 있는 자료 없음",
+        detail: "공식 데이터 접근 권한 및 제공 범위를 확인하기 전까지 신규 리뷰 수를 임의로 산정하지 않음.",
+        url: ""
+      },
+      {
+        platform: "외부 숙박 리뷰 참고",
+        status: "기간 외 참고 · 주간 집계 제외",
+        title: "여기어때 숙소 페이지 — 최근 후기 및 숙소 정보",
+        detail: "검색 결과에는 최근 이용 후기와 숙소 정보가 노출되지만, 확인 가능한 후기 시점은 수집 기간 이전이므로 이번 주 신규 클리핑 건수에는 포함하지 않음.",
+        url: "https://www.yeogi.com/domestic-accommodations/71916"
+      },
+      {
+        platform: "외부 숙박 리뷰 참고",
+        status: "기간 외 참고 · 주간 집계 제외",
+        title: "호텔스컴바인 — 리뷰 데이터 페이지",
+        detail: "페이지 데이터는 2026.12.10 업데이트로 표시되나, 노출된 개별 리뷰 예시는 2026년 8월 작성. 페이지 업데이트일과 리뷰 작성일을 구분해 이번 주 신규 리뷰에서는 제외.",
+        url: "https://www.hotelscombined.co.kr/Hotel/ibis_Styles_Ambassador_Incheon_Airport.htm"
+      },
+      {
+        platform: "네이버 블로그 기반 외부 인덱스",
+        status: "기간 외 참고 · 주간 집계 제외",
+        title: "라퀴진 디너 뷔페 방문 후기",
+        detail: "라퀴진 디너 뷔페 및 호텔 뷔페 관련 후기 콘텐츠가 검색되었으나 검색 결과 기준 지난달 게시물로 표시되어 이번 주 신규 게시물에서 제외.",
+        url: "https://younmin.com/en/r/ibis-styles-ambassador-incheon-airport-la-cuisine-xx7rnq"
+      }
+    ],
+    note: "이번 주(12/7~12/13)는 공개 검색에서 게시일 또는 리뷰 작성일이 기간 내임을 확인할 수 있는 신규 콘텐츠를 검증하지 못했습니다. 따라서 신규 수집 건수는 임의로 산정하지 않았습니다. ‘기간 외 참고’는 관련 콘텐츠의 존재를 보여주는 참고 자료이며 주간 신규 건수에 포함하지 않습니다. 네이버 블로그·카페 검색 결과의 전체성, Google·Tripadvisor 리뷰의 전체 신규 건수는 각 플랫폼의 API 및 접근 권한에 따라 달라질 수 있습니다."
+  }
+};
+
 function renderWeek(idx){
   const w=WEEKS_DATA[parseInt(idx)];
   if(!w)return;
@@ -7158,6 +7226,18 @@ function renderWeek(idx){
   }
   document.getElementById('priceTableBody').innerHTML=priceHtml;
   document.getElementById('otaNote').textContent=w.priceNote;
+
+  const social = SOCIAL_CLIPPING_BY_WEEK[parseInt(idx)];
+  const socialEl = document.getElementById('socialSection');
+  if (socialEl) {
+    if (!social) {
+      socialEl.innerHTML = '<div style="padding:18px;font-size:13px;color:var(--gray-500);">해당 주차의 브랜드 언급 및 고객 리뷰 데이터는 별도 수집 전입니다.</div>';
+    } else {
+      const keywordHtml = social.keywords.map(k => '<span style="display:inline-block;background:var(--primary-xlight);color:var(--primary);border-radius:14px;padding:4px 9px;margin:3px;font-size:11px;">' + k + '</span>').join('');
+      const itemHtml = social.items.map(item => '<div class="news-item"><div class="news-emoji">💬</div><div><div class="news-cat">' + item.platform + ' · ' + item.status + '</div><div class="news-headline">' + (item.url ? '<a href="' + item.url + '" target="_blank" rel="noopener">' + item.title + '</a>' : item.title) + '</div><div class="news-summary">' + item.detail + '</div></div></div>').join('');
+      socialEl.innerHTML = '<div style="padding:14px 18px;background:var(--gray-50);border-bottom:1px solid var(--gray-200);"><div style="font-size:12px;color:var(--gray-700);margin-bottom:8px;"><strong>모니터링 기간</strong> ' + social.period + '</div><div style="font-size:12px;font-weight:700;color:var(--gray-700);margin-bottom:5px;">검색 키워드</div>' + keywordHtml + '</div>' + itemHtml + '<div style="padding:12px 18px;background:var(--accent-light);border-top:1px solid var(--gray-200);font-size:11.5px;color:#7a5a1a;line-height:1.6;">📌 수집 기준 및 참고: ' + social.note + '</div>';
+    }
+  }
 
 }
 
